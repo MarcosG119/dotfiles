@@ -764,6 +764,24 @@ return {
 		--    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
 	},
 
+	{ -- Show context (function/class names) at the top of the buffer
+		"nvim-treesitter/nvim-treesitter-context",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		opts = {
+			enable = true,
+			max_lines = 3, -- How many lines the context should span
+			min_window_height = 0, -- Minimum window height to show context
+			line_numbers = true, -- Show line numbers in context
+			multiline_threshold = 20, -- Maximum number of lines to show for a single context
+			trim_scope = "outer", -- Which context lines to discard if `max_lines` is exceeded
+			mode = "cursor", -- Line used to calculate context. Choices: 'cursor', 'topline'
+			separator = nil, -- Separator between context and content. '─' is a good choice
+		},
+		config = function(_, opts)
+			require("treesitter-context").setup(opts)
+		end,
+	},
+
 	-- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
 	-- init.lua. If you want these files, they are in the repository, so you can just download them and
 	-- place them in the correct locations.
